@@ -739,3 +739,240 @@ a {
     }
 
 }
+
+
+/* =====================================
+   FEATURED PROJECTS
+===================================== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 430px));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.project-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(18, 59, 101, 0.12);
+    border-color: #b8d5f5;
+}
+
+/* PROJECT PREVIEW */
+
+.project-preview {
+    min-height: 230px;
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    background: linear-gradient(135deg, #123b65, #2878d0);
+    color: #ffffff;
+}
+
+.preview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.preview-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.preview-logo i {
+    font-size: 21px;
+}
+
+.preview-status {
+    padding: 5px 10px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.preview-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+}
+
+.preview-tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+    font-weight: 700;
+}
+
+.preview-content h3 {
+    margin-top: 8px;
+    font-size: 27px;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.preview-line {
+    width: 65px;
+    height: 4px;
+    margin-top: 15px;
+    background: #8fc7ff;
+    border-radius: 5px;
+}
+
+.preview-blocks {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.preview-blocks span {
+    width: 48px;
+    height: 7px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.preview-watermark {
+    position: absolute;
+    right: 20px;
+    bottom: -30px;
+    font-size: 155px;
+    color: rgba(255, 255, 255, 0.08);
+}
+
+/* PROJECT DETAILS */
+
+.project-details {
+    padding: 24px;
+}
+
+.project-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.project-category {
+    color: #2878d0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.project-heading h3 {
+    margin-top: 5px;
+    color: #123b65;
+    font-size: 23px;
+}
+
+.project-number {
+    color: #c6d5e5;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.project-description {
+    margin-top: 13px;
+    color: #68788b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* TECHNOLOGY TAGS */
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 19px;
+}
+
+.project-tech span {
+    padding: 6px 10px;
+    background: #edf5ff;
+    color: #245c91;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* PROJECT LINKS */
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #e9eef4;
+}
+
+.project-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.project-live {
+    background: #123b65;
+    color: #ffffff;
+}
+
+.project-live:hover {
+    background: #2878d0;
+    transform: translateY(-2px);
+}
+
+.project-github {
+    background: #ffffff;
+    color: #123b65;
+    border: 1px solid #dce6f1;
+}
+
+.project-github:hover {
+    background: #edf5ff;
+    border-color: #2878d0;
+    transform: translateY(-2px);
+}
+
+/* MOBILE PROJECTS */
+
+@media (max-width: 700px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-preview {
+        min-height: 215px;
+    }
+
+    .project-details {
+        padding: 20px;
+    }
+
+    .project-actions a {
+        flex: 1;
+    }
+
+}

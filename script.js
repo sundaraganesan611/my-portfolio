@@ -3,10 +3,12 @@
    PROFILE IMAGE HANDLING
 ===================================== */
 
-const profileImage = document.getElementById("profileImage");
-const profilePlaceholder = document.getElementById("profilePlaceholder");
+const profileImage = document.querySelector(".profile-card img");
+const profilePlaceholder = document.querySelector(".profile-placeholder");
 
 function updateProfileImage() {
+
+    if (!profileImage || !profilePlaceholder) return;
 
     if (profileImage.complete && profileImage.naturalWidth > 0) {
         profileImage.style.display = "block";
@@ -18,10 +20,11 @@ function updateProfileImage() {
 
 }
 
-profileImage.addEventListener("load", updateProfileImage);
-profileImage.addEventListener("error", updateProfileImage);
-
-updateProfileImage();
+if (profileImage) {
+    profileImage.addEventListener("load", updateProfileImage);
+    profileImage.addEventListener("error", updateProfileImage);
+    updateProfileImage();
+}
 
 
 /* =====================================
@@ -31,71 +34,81 @@ updateProfileImage();
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
+if (menuToggle && navLinks) {
 
-    const isOpen = navLinks.classList.toggle("show");
+    menuToggle.addEventListener("click", () => {
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+        const isOpen = navLinks.classList.toggle("show");
 
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
-});
-
-
-/* CLOSE MOBILE MENU AFTER CLICK */
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("show");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.textContent = "☰";
+        menuToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
 
     });
 
-});
+
+    /* CLOSE MENU AFTER CLICK */
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("show");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+    });
+
+}
 
 
 /* =====================================
    ACTIVE NAVIGATION
 ===================================== */
 
-const sections = document.querySelectorAll("main section[id]");
+const sections = document.querySelectorAll("section[id]");
 const navigationLinks = document.querySelectorAll(".nav-links a");
 
-const observer = new IntersectionObserver((entries) => {
+if ("IntersectionObserver" in window) {
 
-    entries.forEach(entry => {
+    const observer = new IntersectionObserver((entries) => {
 
-        if (entry.isIntersecting) {
+        entries.forEach(entry => {
 
-            navigationLinks.forEach(link => {
-                link.classList.remove("active");
-            });
+            if (entry.isIntersecting) {
 
-            const activeLink = document.querySelector(
-                `.nav-links a[href="#${entry.target.id}"]`
-            );
+                navigationLinks.forEach(link => {
+                    link.classList.remove("active");
+                });
 
-            if (activeLink) {
-                activeLink.classList.add("active");
+                const activeLink = document.querySelector(
+                    `.nav-links a[href="#${entry.target.id}"]`
+                );
+
+                if (activeLink) {
+                    activeLink.classList.add("active");
+                }
+
             }
 
-        }
+        });
 
+    }, {
+        rootMargin: "-30% 0px -60% 0px"
     });
 
-}, {
-    rootMargin: "-30% 0px -60% 0px"
-});
+    sections.forEach(section => {
+        observer.observe(section);
+    });
 
-
-sections.forEach(section => {
-    observer.observe(section);
-});
+}
 
 
 /* =====================================
@@ -106,3 +119,4 @@ console.log(
     "Sundaraganesan's Portfolio Loaded Successfully!"
 );
 
+console.log("Featured Project: FestFlow");
