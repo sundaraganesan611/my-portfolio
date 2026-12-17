@@ -212,13 +212,14 @@ img { max-width: 100%; }
 .back-top { display: inline-flex; align-items: center; gap: 9px; color: #dce6f5; font-weight: 700; }
 
 /* Motion and accessibility */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal { opacity: 1; transform: none; }
+html.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
 :focus-visible { outline: 3px solid #78a5ff; outline-offset: 4px; }
 button:focus-visible, a:focus-visible { border-radius: 5px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  html.js .reveal { opacity: 1; transform: none; }
 }
 
 /* Responsive */
