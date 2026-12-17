@@ -523,3 +523,113 @@ html.js .reveal.is-visible { transform: translateY(0); }
   .contact-copy h2 { font-size: 36px; }
   .contact-email { font-size: 10px; }
 }
+
+
+/* =========================================================
+   MINIMAL CLEANUP — reduce cards, borders and visual noise
+   ========================================================= */
+body { background: #faf9f6; }
+.section-pad { padding: 112px 0; }
+
+/* Keep the header quiet and lightweight */
+.site-header { background: rgba(250,249,246,.92); border-bottom: 1px solid rgba(23,25,29,.06); }
+.navbar { height: 78px; }
+.brand-mark { border-radius: 10px; width: 36px; height: 36px; }
+.nav-cta { border: 0; padding-inline: 4px; }
+.nav-cta:hover { background: transparent; border-color: transparent; color: var(--blue); }
+
+/* Hero: typography first, portrait without decorative frame */
+.hero { min-height: 660px; background: #faf9f6; }
+.hero::before { display: none; }
+.hero-grid { gap: 72px; padding-top: 72px; padding-bottom: 58px; }
+.hero h1 { font-size: clamp(52px, 5.8vw, 78px); letter-spacing: -4.5px; }
+.profile-frame { border-radius: 12px; box-shadow: none; background: #eeece6; }
+.hero-bottom { padding-bottom: 20px; }
+
+/* About: remove individual info cards; use clean rows */
+.about-section { background: #fff; }
+.about-layout { gap: 110px; margin-top: 48px; }
+.about-intro .large-copy { font-size: 20px; }
+.about-facts { gap: 0; border-top: 1px solid #e9e8e4; }
+.fact-card { padding: 19px 0; border: 0; border-bottom: 1px solid #e9e8e4; border-radius: 0; background: transparent; }
+.fact-card:hover { transform: none; border-color: #e9e8e4; }
+.fact-icon { width: 36px; height: 36px; flex-basis: 36px; border-radius: 9px; background: #f0f1f5; color: #555d68; }
+
+/* Skills: open columns, no card surfaces */
+.skills-section { background: #f3f2ee; }
+.skills-layout { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; margin-top: 46px; border-top: 1px solid #dcdad3; border-bottom: 1px solid #dcdad3; }
+.skill-group { min-height: 0; padding: 26px 22px 28px; border: 0; border-right: 1px solid #dcdad3; border-radius: 0; background: transparent; }
+.skill-group:last-child { border-right: 0; }
+.skill-group:hover { transform: none; box-shadow: none; }
+.skill-group-icon { width: auto; height: auto; display: block; margin-bottom: 17px; border-radius: 0; background: transparent; color: var(--blue); font-size: 17px; }
+.skill-group-head { align-items: flex-start; gap: 0; }
+.skill-group h3 { font-size: 13px; }
+.skill-group-head p { min-height: 32px; margin-top: 5px; }
+.skill-tags { gap: 7px; margin-top: 16px; }
+.skill-tags span { padding: 0; border: 0; border-radius: 0; background: transparent; color: #626873; font-size: 10px; }
+.skill-tags span:not(:last-child)::after { content: " /"; color: #b0b2b6; margin-left: 5px; }
+
+/* Projects: no outer card, let the preview and copy breathe */
+.projects-section { background: #fff; }
+.projects-grid { grid-template-columns: minmax(0, 900px); margin-top: 48px; }
+.project-card { grid-template-columns: 1.02fr .98fr; overflow: visible; border: 0; border-radius: 0; background: transparent; }
+.project-card:hover { transform: none; border-color: transparent; box-shadow: none; }
+.project-art { min-height: 310px; border-radius: 8px; }
+.festflow-art { background: #edf0f8; }
+.art-browser { box-shadow: 0 14px 35px rgba(24,43,103,.10); }
+.project-content { padding: 24px 0 24px 42px; }
+.project-content h3 { font-size: 34px; }
+.project-stack span { padding: 0; border: 0; border-radius: 0; background: transparent; color: #626873; }
+.project-stack span:not(:last-child)::after { content: " /"; color: #b0b2b6; margin-left: 5px; }
+.project-links { border-top: 1px solid #e9e8e4; }
+
+/* Contact: open editorial section, no oversized boxed panel */
+.contact-section { padding: 100px 0; background: #f3f2ee; }
+.contact-panel { grid-template-columns: 1.1fr .9fr; gap: 70px; padding: 20px 0; overflow: visible; border-radius: 0; background: transparent; color: var(--ink); }
+.contact-decoration { display: none; }
+.contact-copy h2 { color: var(--ink); }
+.contact-copy h2 span { color: var(--blue); }
+.contact-copy > p { color: #6f747c; }
+.eyebrow-light { color: var(--blue); }
+.button-white { background: var(--ink); color: #fff; }
+.button-white:hover { background: var(--blue); color: #fff; }
+.contact-aside { padding-left: 42px; border-left: 1px solid #dcdad3; }
+.contact-aside-label { color: #7b818a; }
+.contact-email { color: var(--ink); }
+.contact-email i { color: var(--blue); }
+.contact-socials a { border-color: #d8d7d1; color: #454b54; }
+.contact-socials a:hover { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+/* Footer */
+.site-footer { background: #17191d; }
+
+/* Responsive: retain the open layout on smaller screens */
+@media (max-width: 1000px) {
+  .skills-layout { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .skill-group:nth-child(2) { border-right: 0; }
+  .skill-group:nth-child(-n+2) { border-bottom: 1px solid #dcdad3; }
+  .about-layout { gap: 55px; }
+}
+@media (max-width: 760px) {
+  .section-pad { padding: 82px 0; }
+  .hero-grid { gap: 28px; padding-top: 55px; }
+  .hero h1 { font-size: clamp(43px, 10vw, 62px); letter-spacing: -2.8px; }
+  .hero-visual { width: min(100%, 290px); height: 350px; }
+  .profile-frame { height: 340px; }
+  .about-layout { gap: 35px; }
+  .skills-layout { grid-template-columns: 1fr 1fr; }
+  .skill-group { padding: 22px 16px; }
+  .project-card { grid-template-columns: 1fr; gap: 22px; }
+  .project-art { height: 240px; min-height: 240px; }
+  .project-content { padding: 0 0 10px; }
+  .contact-panel { grid-template-columns: 1fr; gap: 34px; }
+  .contact-aside { padding: 25px 0 0; border-left: 0; border-top: 1px solid #dcdad3; }
+}
+@media (max-width: 480px) {
+  .skills-layout { grid-template-columns: 1fr; }
+  .skill-group, .skill-group:nth-child(2) { border-right: 0; border-bottom: 1px solid #dcdad3; }
+  .skill-group:last-child { border-bottom: 0; }
+  .skill-group-head p { min-height: 0; }
+  .contact-section { padding: 75px 0; }
+  .contact-copy h2 { font-size: 35px; }
+}
