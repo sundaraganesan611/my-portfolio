@@ -312,3 +312,19 @@ button:focus-visible, a:focus-visible { border-radius: 5px; }
   .hero-visual { height: auto; }
   .profile-frame { width: 100%; height: 340px; }
 }
+
+
+/* Plain, clean presentation */
+.scroll-progress { display: none !important; }
+.site-header { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--line); }
+.hero { background: #fff; }
+.hero::before, .contact-decoration { display: none !important; }
+.nav-links a, .nav-cta, .button, .skill-group, .project-card, .contact-socials a { transition: none !important; }
+.nav-cta:hover, .skill-group:hover, .project-card:hover, .contact-socials a:hover { transform: none !important; box-shadow: none !important; }
+.skill-group:hover, .project-card:hover { border-color: var(--line); }
+.reveal, html.js .reveal, html.js .reveal.is-visible { opacity: 1 !important; transform: none !important; transition: none !important; }
+.contact-panel { border-radius: 12px; box-shadow: none; }
+.profile-frame { box-shadow: none; border-radius: 10px; }
+.project-card { border-radius: 10px; box-shadow: none; }
+.skill-group { border-radius: 10px; box-shadow: none; }
+.button, .nav-cta { border-radius: 6px; }
