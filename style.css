@@ -56,7 +56,7 @@ a {
     align-items: center;
     gap: 12px;
     flex-shrink: 0;
-    transform: translateY(12px);
+    transform: none;
 }
 
 .brand-image {
@@ -975,4 +975,65 @@ a {
         flex: 1;
     }
 
+}
+
+
+/* =====================================
+   ACCESSIBILITY & INTERACTION POLISH
+===================================== */
+
+:focus-visible {
+    outline: 3px solid #2878d0;
+    outline-offset: 4px;
+}
+
+.nav-links a,
+.primary-button,
+.secondary-button,
+.nav-button,
+.project-actions a,
+.contact-socials a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-content,
+    .hero-image {
+        animation: portfolio-rise 0.75s ease both;
+    }
+
+    .hero-image {
+        animation-delay: 0.12s;
+    }
+
+    .content-section {
+        animation: portfolio-fade 0.7s ease both;
+    }
+}
+
+@keyframes portfolio-rise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes portfolio-fade {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
