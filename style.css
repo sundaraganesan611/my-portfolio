@@ -767,3 +767,9 @@ body { background: var(--surface); color: var(--ink); }
   .contact-panel { grid-template-columns: 1fr; gap: 30px; }
   .contact-aside { padding: 24px 0 0; border-left: 0; border-top: 1px solid #dcdad3; }
 }
+
+
+/* Portfolio brand logo */
+.brand-logo { display: block; width: 205px; height: 64px; object-fit: contain; object-position: left center; }
+@media (max-width: 768px) { .brand-logo { width: 174px; height: 54px; } }
+@media (max-width: 420px) { .brand-logo { width: 150px; height: 47px; } }
