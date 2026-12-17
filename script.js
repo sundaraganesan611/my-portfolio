@@ -14,7 +14,7 @@
   // Profile image fallback.
   const showProfileFallback = () => {
     if (!profilePhoto || !profileFallback) return;
-    profilePhoto.hidden = true;
+    profilePhoto.style.display = "none";
     profileFallback.style.display = "grid";
   };
   if (profilePhoto) {
